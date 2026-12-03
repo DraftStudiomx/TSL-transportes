@@ -266,13 +266,14 @@ export const unitOptions = ["No sé / que me recomienden", "Caja 53′", "Torton
 export type Photo = { src?: string; label: string; hint?: string };
 
 export const leader = {
-  photo: { src: "/img/equipo/carmen.jpg", label: "Carmen Carlos, Gerente General de TSL México, en su oficina" } as Photo,
-  quote: "[Frase de Carmen o del director: por qué existe TSL y qué le promete a cada cliente.]",
-  name: "Carmen Carlos",
-  role: "Gerente General, TSL México",
+  photo: { label: "Director / fundador de TSL", hint: "Retrato en oficina o junto a una unidad" } as Photo,
+  quote: "[Frase del director: por qué fundó TSL y qué le promete a cada cliente.]",
+  name: "[Nombre del director]",
+  role: "Director general, TSL México",
 };
 
 export const team: { photo: Photo; name: string; role: string }[] = [
+  { photo: { src: "/img/equipo/carmen.jpg", label: "Carmen Carlos, Gerente General" }, name: "Carmen Carlos", role: "Gerente General" },
   { photo: { src: "/img/equipo/lisbeth.jpg", label: "Lisbeth Rojas, coordinación operativa" }, name: "Lisbeth Rojas", role: "Coordinación operativa" },
   { photo: { src: "/img/equipo/flor.jpg", label: "Flor Hernández, coordinación administrativa" }, name: "Flor Hernández", role: "Coordinación administrativa" },
   { photo: { src: "/img/equipo/alberto.jpg", label: "Alberto Soria, mantenimiento" }, name: "Alberto Soria", role: "Mantenimiento" },

@@ -147,6 +147,8 @@
 
 /* Director y equipo */
 .people { padding: clamp(80px, 10vw, 160px) 0; }
+/* Después de "Nuestra historia" (mismo fondo) no se suma otro espaciado completo */
+.about + .people { padding-top: 0; }
 .leader {
   display: grid;
   grid-template-columns: 5fr 7fr;

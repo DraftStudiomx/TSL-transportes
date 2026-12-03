@@ -27,7 +27,8 @@ export default async function NosotrosPage() {
       <About />
       <Team />
       <PhotoBand />
-      <Safety />
+      {/* El equipo ya aparece arriba: sin el bloque de "Tu equipo asignado" */}
+      <Safety showTeam={false} />
     </>
   );
 }

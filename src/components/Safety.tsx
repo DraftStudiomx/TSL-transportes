@@ -9,13 +9,14 @@ import PhotoSlot from "./PhotoSlot";
 
 const teamPoints = ["Grupo exclusivo de WhatsApp por servicio", "Seguimiento real 24/7", "Respuesta el mismo día"];
 
-export default function Safety() {
+export default function Safety({ showTeam = true }: { showTeam?: boolean } = {}) {
   const { differentiators, safety, waLink, advisor } = useContent();
   const ref = useRef<HTMLElement>(null);
 
   useGsap(ref, (mm) => {
     mm.add(MQ.motion, () => {
       // Foto del equipo: se descubre de abajo hacia arriba y los puntos entran escalonados
+      if (showTeam) {
       gsap.fromTo(
         ".team-photo img",
         { clipPath: "inset(100% 0 0 0)", scale: 1.15 },
@@ -26,6 +27,7 @@ export default function Safety() {
         { opacity: 0, y: 30 },
         { opacity: 1, y: 0, stagger: 0.08, duration: 1, ease: "expo.out", scrollTrigger: { trigger: ".team", start: "top 70%" } }
       );
+      }
 
       // Tarjetas apiladas tipo archivero
       stackCards(gsap.utils.toArray<HTMLElement>(".safe-card"), { peek: 72, tab: 14 });
@@ -68,11 +70,12 @@ export default function Safety() {
         </div>
       </div>
 
+      {showTeam && (
       <div className="container team">
         <figure className="team-photo">
           {advisor.src ? <img src={asset(advisor.src)} alt={advisor.label} loading="lazy" /> : <PhotoSlot photo={advisor} ratio="4 / 5" />}
           <figcaption>
-            <span className="dot" aria-hidden="true" /> Tu asesora, en línea
+            <span className="dot" aria-hidden="true" /> Tu equipo TSL, en línea
           </figcaption>
         </figure>
         <div className="team-copy">
@@ -94,6 +97,8 @@ export default function Safety() {
           </a>
         </div>
       </div>
+
+      )}
 
       <div className="container diffs">
         <div className="diffs-head">

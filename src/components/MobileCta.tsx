@@ -13,7 +13,8 @@ export default function MobileCta() {
 
   useEffect(() => {
     const onScroll = () => {
-      const footer = document.getElementById("cierre");
+      // En la one-page se oculta desde la sección de contacto (ahí ya está el formulario)
+      const footer = document.getElementById("contacto") ?? document.getElementById("cierre");
       const pastHero = window.scrollY > window.innerHeight * 0.9;
       const atFooter = footer ? footer.getBoundingClientRect().top < window.innerHeight : false;
       setShow(pastHero && !atFooter);

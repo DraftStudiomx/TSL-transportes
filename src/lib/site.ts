@@ -16,13 +16,26 @@ export const waLink = (msg = "Hola TSL, quiero cotizar un envío.") =>
 
 export const mailLink = `mailto:${contact.email}?subject=${encodeURIComponent("Cotización TSL")}`;
 
-export const nav = [
+/** Versión one-page temporal (npm run build:onepage): el menú baja a secciones en vez de cambiar de página. */
+export const ONE_PAGE = process.env.NEXT_PUBLIC_ONE_PAGE === "1";
+
+const fullNav = [
   { label: "Inicio", href: "/" },
   { label: "Servicios", href: "/servicios/" },
   { label: "Cobertura", href: "/cobertura/" },
   { label: "Nosotros", href: "/nosotros/" },
   { label: "Contacto", href: "/contacto/" },
 ];
+
+const onePageNav = [
+  { label: "Inicio", href: "#inicio" },
+  { label: "Servicios", href: "#servicios" },
+  { label: "Flotilla", href: "#flotilla" },
+  { label: "Cobertura", href: "#cobertura" },
+  { label: "Contacto", href: "#contacto" },
+];
+
+export const nav = ONE_PAGE ? onePageNav : fullNav;
 
 /** Marca como activa la página actual (y sus subrutas) en el menú. */
 export const isActive = (pathname: string, href: string) =>
@@ -253,28 +266,32 @@ export const unitOptions = ["No sé / que me recomienden", "Caja 53′", "Torton
 export type Photo = { src?: string; label: string; hint?: string };
 
 export const leader = {
-  photo: { label: "Director / fundador de TSL", hint: "Retrato en oficina o junto a una unidad" } as Photo,
-  quote: "[Frase del director: por qué fundó TSL y qué le promete a cada cliente.]",
-  name: "[Nombre del director]",
-  role: "Director general, TSL México",
+  photo: { src: "/img/equipo/carmen.jpg", label: "Carmen Carlos, Gerente General de TSL México, en su oficina" } as Photo,
+  quote: "[Frase de Carmen o del director: por qué existe TSL y qué le promete a cada cliente.]",
+  name: "Carmen Carlos",
+  role: "Gerente General, TSL México",
 };
 
 export const team: { photo: Photo; name: string; role: string }[] = [
-  { photo: { label: "Asesor/a de ventas" }, name: "[Nombre]", role: "Ventas y cotizaciones" },
-  { photo: { label: "Atención a clientes" }, name: "[Nombre]", role: "Seguimiento de servicios" },
-  { photo: { label: "Coordinador/a de tráfico" }, name: "[Nombre]", role: "Operaciones y rutas" },
-  { photo: { label: "Administración" }, name: "[Nombre]", role: "Facturación" },
+  { photo: { src: "/img/equipo/lisbeth.jpg", label: "Lisbeth Rojas, coordinación operativa" }, name: "Lisbeth Rojas", role: "Coordinación operativa" },
+  { photo: { src: "/img/equipo/flor.jpg", label: "Flor Hernández, coordinación administrativa" }, name: "Flor Hernández", role: "Coordinación administrativa" },
+  { photo: { src: "/img/equipo/alberto.jpg", label: "Alberto Soria, mantenimiento" }, name: "Alberto Soria", role: "Mantenimiento" },
 ];
+
+/** Foto grupal del equipo (Nosotros). */
+export const teamGroupPhoto: Photo = {
+  src: "/img/equipo/equipo-patio.jpg",
+  label: "Equipo de operación de TSL México en el patio de andenes",
+};
 
 export const operationPhotos: Photo[] = [
-  { label: "Operador junto a su unidad", hint: "Con uniforme, mirando a cámara" },
+  { src: "/img/equipo/junta.jpg", label: "Junta de coordinación del equipo TSL" },
   { src: "/img/flota/noche-frontal.jpg", label: "Operación nocturna en ruta" },
   { src: "/img/flota/patio-unidades.jpg", label: "Patio con unidades TSL" },
-  { label: "Seguimiento en tiempo real", hint: "Persona con pantalla o celular" },
-  { label: "Maniobra de carga en andén", hint: "Montacargas o tarimas, en acción" },
+  { src: "/img/equipo/monitoreo-diadema.jpg", label: "Seguimiento en tiempo real de cada unidad" },
+  { src: "/img/equipo/monitoreo.jpg", label: "Centro de monitoreo de TSL México" },
 ];
 
-/** Fotos reales por tipo de unidad (Servicios). Sin `src` se muestra como foto pendiente. */
 export const unitPhotos: (Photo & { unit: string })[] = [
   { unit: "Tractocamión con caja 53′", src: "/img/flota/caja-53.jpg", label: "Tractocamión TSL con caja de 53 pies" },
   { unit: "Camionetas de reparto", src: "/img/flota/camioneta.jpg", label: "Camioneta de reparto TSL" },
@@ -317,9 +334,9 @@ export const clientLogos: { src?: string; name: string }[] = Array.from({ length
 // Datos legales para el Aviso de privacidad. Confirmar con TSL / su abogado.
 // ---------------------------------------------------------------------------
 export const legal = {
-  company: "[Razón social de TSL]",
-  brand: "TSL México (Transportes y Soluciones Logísticas)",
-  address: "[Domicilio fiscal completo, Aguascalientes]",
-  privacyEmail: "[correo para privacidad, p. ej. privacidad@tslmexico.com]",
-  updated: "29 de octubre de 2026",
+  company: "Transportes y Soluciones Logísticas BM",
+  brand: "TSL México",
+  address: "Paseos de Aguascalientes 912, Int. C, Aguascalientes, Ags.",
+  privacyEmail: "ventas@tslmexico.com",
+  updated: "27 de noviembre de 2026",
 };

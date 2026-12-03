@@ -93,7 +93,7 @@ export const defaults = {
   aboutValues: d.aboutValues,
   leader: d.leader,
   team: d.team,
-  advisor: { src: "/img/asesora.jpg", label: "Asesora de TSL México atendiendo un servicio" } as d.Photo,
+  advisor: { src: "/img/equipo/lisbeth.jpg", label: "Lisbeth Rojas, coordinación operativa de TSL México" } as d.Photo,
   operationPhotos: d.operationPhotos,
   unitPhotos: d.unitPhotos,
   testimonials: d.testimonials,

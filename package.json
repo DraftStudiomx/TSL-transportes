@@ -8,7 +8,9 @@
     "start": "npx serve out",
     "seed": "tsx scripts/seed-sanity.ts",
     "studio": "npm --prefix studio run dev",
-    "studio:deploy": "npm --prefix studio run deploy"
+    "studio:deploy": "npm --prefix studio run deploy",
+    "dev:onepage": "node scripts/onepage.mjs dev",
+    "build:onepage": "node scripts/onepage.mjs build"
   },
   "dependencies": {
     "@sanity/client": "^8.13.0",

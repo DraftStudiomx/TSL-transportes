@@ -166,7 +166,15 @@
 .leader-name { display: grid; }
 .leader-name b { font-family: var(--font-display), sans-serif; font-size: 18px; }
 .leader-name span { color: var(--on-light-dim); }
-.team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.team-grid { display: grid; grid-template-columns: repeat(var(--cols, 4), 1fr); gap: 20px; }
+
+/* Foto grupal del equipo */
+.team-group { margin: clamp(64px, 8vw, 120px) 0 0; display: grid; gap: 20px; }
+.team-group .photo-slot { aspect-ratio: 16 / 9; border-radius: var(--radius); }
+.team-group .photo-slot img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 48%; }
+.team-group figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; }
+.team-group figcaption b { font-family: var(--font-display), sans-serif; font-size: clamp(20px, 2vw, 28px); letter-spacing: -0.01em; }
+.team-group figcaption span { color: var(--on-light-dim); max-width: 46ch; }
 .member { display: grid; gap: 6px; }
 .member .photo-slot { margin-bottom: 12px; }
 .member b { font-family: var(--font-display), sans-serif; font-size: 18px; }
@@ -199,6 +207,7 @@
 @media (max-width: 899px) {
   .leader { grid-template-columns: 1fr; }
   .team-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .team-group .photo-slot { aspect-ratio: 4 / 5; }
   .gallery-grid {
     grid-template-columns: 1fr 1fr;
     grid-template-areas:

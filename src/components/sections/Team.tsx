@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { gsap, MQ, useGsap } from "@/lib/gsap";
 import { useContent } from "@/components/ContentProvider";
 import PhotoSlot from "../PhotoSlot";
+import { teamGroupPhoto } from "@/lib/site";
 
 /** Director con su mensaje y el equipo que atiende a los clientes. */
 export default function Team() {
@@ -26,6 +27,11 @@ export default function Team() {
         ".member",
         { opacity: 0, y: 60 },
         { opacity: 1, y: 0, stagger: 0.1, duration: 1.1, ease: "expo.out", scrollTrigger: { trigger: ".team-grid", start: "top 80%" } }
+      );
+      gsap.fromTo(
+        ".team-group .photo-slot",
+        { clipPath: "inset(12% 8% 12% 8% round 24px)" },
+        { clipPath: "inset(0% 0% 0% 0% round 0px)", duration: 1.5, ease: "expo.out", scrollTrigger: { trigger: ".team-group", start: "top 80%" } }
       );
     });
   });
@@ -51,7 +57,7 @@ export default function Team() {
             Personas reales, <span className="muted">del otro lado del teléfono.</span>
           </h2>
         </div>
-        <ul className="team-grid">
+        <ul className="team-grid" style={{ ["--cols" as string]: Math.min(team.length, 4) }}>
           {team.map((m) => (
             <li key={m.photo.label} className="member">
               <PhotoSlot photo={m.photo} ratio="3 / 4" />
@@ -60,6 +66,16 @@ export default function Team() {
             </li>
           ))}
         </ul>
+
+        {teamGroupPhoto.src && (
+          <figure className="team-group">
+            <PhotoSlot photo={teamGroupPhoto} />
+            <figcaption>
+              <b>Del patio a la oficina, un mismo equipo.</b>
+              <span>Operadores, mantenimiento y coordinación trabajando para que tu carga llegue.</span>
+            </figcaption>
+          </figure>
+        )}
       </div>
     </section>
   );

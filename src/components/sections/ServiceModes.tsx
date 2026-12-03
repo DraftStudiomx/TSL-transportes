@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import Link from "next/link";
 import { gsap, MQ, useGsap } from "@/lib/gsap";
+import { ONE_PAGE } from "@/lib/site";
 import { useContent } from "@/components/ContentProvider";
 import { ArrowIcon } from "../Icons";
 
@@ -42,7 +43,7 @@ export default function ServiceModes() {
                 ))}
               </ul>
               {i === 2 && (
-                <Link href="/cobertura/" className="link-arrow">
+                <Link href={ONE_PAGE ? "#cobertura" : "/cobertura/"} className="link-arrow">
                   Ver cobertura y cruces <ArrowIcon className="ico" />
                 </Link>
               )}

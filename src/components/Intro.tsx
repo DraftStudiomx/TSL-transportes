@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import Link from "next/link";
 import { gsap, MQ, splitWords, useGsap } from "@/lib/gsap";
+import { ONE_PAGE } from "@/lib/site";
 import { useContent } from "@/components/ContentProvider";
 import { ArrowIcon } from "./Icons";
 
@@ -74,7 +75,7 @@ export default function Intro() {
           <div className="intro-right">
             <p className="intro-lead">{texts.introLead}</p>
             <p className="intro-lead dim">{texts.introLeadDim}</p>
-            <Link href="/nosotros/" className="link-arrow">
+            <Link href={ONE_PAGE ? "#seguridad" : "/nosotros/"} className="link-arrow">
               Conoce por qué confían en nosotros <ArrowIcon className="ico" />
             </Link>
           </div>

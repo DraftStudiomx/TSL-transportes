@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ONE_PAGE } from "@/lib/site";
 
 export default function NotFound() {
   return (
@@ -13,7 +14,7 @@ export default function NotFound() {
           <Link className="btn btn-accent" href="/">
             Volver al inicio
           </Link>
-          <Link className="btn btn-ghost" href="/contacto/">
+          <Link className="btn btn-ghost" href={ONE_PAGE ? "/#contacto" : "/contacto/"}>
             Cotizar un envío
           </Link>
         </div>

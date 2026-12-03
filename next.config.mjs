@@ -9,12 +9,19 @@ const basePath = process.env.BASE_PATH || "";
  * local usa su propia carpeta (`.next-dev`). Así correr un build con `next dev` prendido no
  * corrompe la caché del servidor.
  */
+// Versión one-page temporal: solo usa los archivos *.op.tsx de src/app y exporta a out-onepage/.
+// El sitio completo no se toca (sus page.tsx se ignoran en este modo y los .op.tsx se ignoran en el normal).
+const onePage = process.env.ONE_PAGE === "1";
+
 export default function config(phase) {
+  const dev = phase === PHASE_DEVELOPMENT_SERVER;
   return {
     output: "export",
-    ...(phase === PHASE_DEVELOPMENT_SERVER && { distDir: ".next-dev" }),
+    ...(onePage
+      ? { pageExtensions: ["op.tsx", "op.ts"], distDir: dev ? ".next-dev-op" : "out-onepage" }
+      : dev && { distDir: ".next-dev" }),
     basePath,
-    env: { NEXT_PUBLIC_BASE_PATH: basePath },
+    env: { NEXT_PUBLIC_BASE_PATH: basePath, NEXT_PUBLIC_ONE_PAGE: onePage ? "1" : "" },
     trailingSlash: true,
     images: { unoptimized: true },
     reactStrictMode: true,

@@ -50,6 +50,8 @@
 }
 .ph-title .line { display: block; overflow: hidden; padding-bottom: 0.04em; }
 .ph-title .line > span { display: inline-block; }
+/* Líneas con mayúscula acentuada: espacio para que la máscara no corte el acento ni toque la línea de arriba */
+.ph-title .line.has-accent { padding-top: 0.14em; }
 .ph-lead { margin-top: 28px; max-width: 560px; font-size: clamp(16px, 1.25vw, 20px); color: var(--on-dark-dim); }
 .ph-extra { margin-top: 32px; }
 .ph-media { position: relative; }

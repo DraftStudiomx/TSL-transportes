@@ -39,7 +39,7 @@ export default function PageHero({ label, lines, accentLine, lead, media, childr
           </nav>
           <h1 className="ph-title">
             {lines.map((l, i) => (
-              <span className="line" key={i}>
+              <span className={/[áéíóúñü]/i.test(l) ? "line has-accent" : "line"} key={i}>
                 <span className={i === accentLine ? "accent" : undefined}>{l}</span>
               </span>
             ))}

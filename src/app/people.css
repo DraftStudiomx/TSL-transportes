@@ -208,6 +208,8 @@
   .leader { grid-template-columns: 1fr; }
   .team-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
   .team-group .photo-slot { aspect-ratio: 4 / 5; }
+  /* Si el equipo es impar, la última ficha queda centrada en su fila */
+  .team-grid .member:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 8px); }
   .gallery-grid {
     grid-template-columns: 1fr 1fr;
     grid-template-areas:
